@@ -1,0 +1,29 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Create venv & install deps",
+            "type": "shell",
+            "command": "python3 -m venv .venv || python -m venv .venv && . .venv/bin/activate && pip install --upgrade pip",
+            "problemMatcher": []
+        },
+        {
+            "label": "Run AI predictor (local)",
+            "type": "shell",
+            "command": "python ai_predictor.py",
+            "problemMatcher": []
+        },
+        {
+            "label": "Build Docker Image",
+            "type": "shell",
+            "command": "docker build -t secure-demo:latest .",
+            "problemMatcher": []
+        },
+        {
+            "label": "Run Docker Image",
+            "type": "shell",
+            "command": "docker run --rm secure-demo:latest",
+            "problemMatcher": []
+        }
+    ]
+}
